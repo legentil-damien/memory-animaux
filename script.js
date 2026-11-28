@@ -1,6 +1,7 @@
 const animaux = ["Orque", "Dauphin","Baleine","Lamantin", "Physeteroidea", "Phocidae" ]
 const conteneurCartes = document.getElementById("cartes")
 const animauxDisponible = [...animaux]
+const cartes = [];
 async function chargerAnimaux(){
     try{
         const choixAnimal = Math.floor(Math.random() * animauxDisponible.length)
@@ -16,14 +17,31 @@ async function chargerAnimaux(){
             const image = document.createElement("img");
             image.src = sourceImage;
             image.alt = `Image qui reprente l'animal : ${pages[0].title}`
-            conteneurCartes.appendChild(image)
+            cartes.push(image)
         }
-
     }catch(error){
         console.error("Impossible de charger l'animal :", error);
     }
 }
-for(let i = 0; i < 4; i++){
-    chargerAnimaux()
+
+async function preparerPartie(){
+            for(let i = 0; i < 4; i++){
+                await chargerAnimaux()
+            }
+            console.log("Nombre de cartes :", cartes.length);
+            melangerCartes()
 }
 
+function melangerCartes(){
+    for (let i = cartes.length - 1; i > 0; i-- ){
+        const j = Math.floor(Math.random() * (i + 1))
+        const carteTemp = cartes[i];
+        cartes[i] = cartes[j]
+        cartes[j] = carteTemp
+    }
+    for (let i = 0; i < cartes.length; i++ ){
+        conteneurCartes.appendChild(cartes[i])
+    }
+}
+
+preparerPartie()
