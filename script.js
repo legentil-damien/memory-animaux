@@ -14,11 +14,18 @@ async function chargerAnimaux(){
         console.log("Animal choisi :", animal, "Page reçue :", pages[0]);
         const sourceImage = pages[0].thumbnail.source
         for (let i =0 ; i < 2; i++){        
+            const carte = document.createElement("button");
+            carte.classList.add("carte")
             const image = document.createElement("img");
             image.src = sourceImage;
             image.alt = `Image qui reprente l'animal : ${pages[0].title}`
-            cartes.push(image)
+            carte.appendChild(image)
+            cartes.push(carte)
+            carte.addEventListener("click", function(){
+            carte.classList.add("retournee")
+            })
         }
+
     }catch(error){
         console.error("Impossible de charger l'animal :", error);
     }

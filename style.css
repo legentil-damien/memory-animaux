@@ -1,0 +1,14 @@
+.carte{
+    width: 140px;
+    height: 180px;
+    background-color: black;
+}
+.carte img{
+    visibility: hidden;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.carte.retournee img{
+    visibility: visible;
+}
