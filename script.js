@@ -4,6 +4,7 @@ const animauxDisponible = [...animaux]
 const cartes = [];
 const boutonRejouer = document.getElementById("rejouer")
 const message = document.getElementById("message")
+const compteurCoups = document.getElementById("compteurCoups");
 let premiereCarte = null;
 let deuxiemeCarte = null;
 let pairesTrouvees = 0;
@@ -17,7 +18,6 @@ async function chargerAnimaux(){
         const response = await fetch (url);
         const data  = await response.json();
         const pages = Object.values(data.query.pages);
-        console.log("Animal choisi :", animal, "Page reçue :", pages[0]);
         if(pages[0].thumbnail=== undefined){
             return;
         }
@@ -45,8 +45,8 @@ async function chargerAnimaux(){
                 }else {
                     deuxiemeCarte = carte
                     coup ++;
+                    compteurCoups.textContent = coup
                     if (premiereCarte.dataset.animal === deuxiemeCarte.dataset.animal){
-                        console.log("Paire trouvé")
                         pairesTrouvees ++;
                         if (pairesTrouvees === cartes.length / 2){
                             message.textContent = `Bravo, toutes les paires sont trouvées  en ${coup} coup(s)! `
@@ -101,8 +101,8 @@ function melangerCartes(){
 }
 
 boutonRejouer.addEventListener("click", function(){
-    console.log("Nouvelle partie");
     coup = 0;
+    compteurCoups.textContent = "0";
     pairesTrouvees = 0;
     message.textContent = "";
     boutonRejouer.hidden = true;
