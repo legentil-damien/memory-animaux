@@ -4,6 +4,8 @@ const animauxDisponible = [...animaux]
 const cartes = [];
 let premiereCarte = null;
 let deuxiemeCarte = null;
+let pairesTrouvees = 0;
+const message = document.getElementById("message")
 async function chargerAnimaux(){
     try{
         const choixAnimal = Math.floor(Math.random() * animauxDisponible.length)
@@ -39,6 +41,10 @@ async function chargerAnimaux(){
                     deuxiemeCarte = carte
                     if (premiereCarte.dataset.animal === deuxiemeCarte.dataset.animal){
                         console.log("Paire trouvé")
+                        pairesTrouvees ++;
+                        if (pairesTrouvees === cartes.length / 2){
+                            message.textContent = "Bravo, toutes les paires sont trouvées ! "
+                        }
                         premiereCarte.disabled = true ;
                         deuxiemeCarte.disabled = true ;
                         premiereCarte = null;
