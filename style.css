@@ -1,7 +1,35 @@
+body{
+    background-color: #0f172a;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+#cartes{
+    display: grid;
+    grid-template-columns: repeat(4, 140px);
+    gap: 12px;
+    justify-content: center;
+}
 .carte{
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
     width: 140px;
     height: 180px;
-    background-color: black;
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+.carte:not(:disabled):hover{
+    transform: translateY(-4px);
+}
+
+.carte:disabled{
+    outline:  3px solid #34d399;
+    cursor: default;
 }
 .carte img{
     visibility: hidden;
@@ -11,4 +39,10 @@
 }
 .carte.retournee img{
     visibility: visible;
+}
+
+@media (max-width: 650px){
+    #cartes{
+        grid-template-columns: repeat(2, 140px);
+    }
 }
