@@ -5,6 +5,7 @@ const cartes = [];
 let premiereCarte = null;
 let deuxiemeCarte = null;
 let pairesTrouvees = 0;
+let coup = 0;
 const message = document.getElementById("message")
 async function chargerAnimaux(){
     try{
@@ -39,11 +40,12 @@ async function chargerAnimaux(){
                     premiereCarte = carte
                 }else {
                     deuxiemeCarte = carte
+                    coup ++;
                     if (premiereCarte.dataset.animal === deuxiemeCarte.dataset.animal){
                         console.log("Paire trouvé")
                         pairesTrouvees ++;
                         if (pairesTrouvees === cartes.length / 2){
-                            message.textContent = "Bravo, toutes les paires sont trouvées ! "
+                            message.textContent = `Bravo, toutes les paires sont trouvées  en ${coup} coup(s)! `
                         }
                         premiereCarte.disabled = true ;
                         deuxiemeCarte.disabled = true ;
@@ -51,7 +53,7 @@ async function chargerAnimaux(){
                         deuxiemeCarte = null;
                     }else{
                         setTimeout(function(){
-                                premiereCarte.classList.remove("retournee");
+                            premiereCarte.classList.remove("retournee");
                             deuxiemeCarte.classList.remove("retournee");
                             premiereCarte = null;
                             deuxiemeCarte = null;
