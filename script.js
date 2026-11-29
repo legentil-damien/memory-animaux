@@ -75,6 +75,7 @@ async function chargerAnimaux(){
 }
 
 async function preparerPartie(){
+    message.textContent = "Chargement des cartes..."
             while(cartes.length < 8 && animauxDisponible.length > 0){
                 await chargerAnimaux()
             }
@@ -83,6 +84,7 @@ async function preparerPartie(){
                 boutonRejouer.hidden= false;
                 return;
             }
+            message.textContent="";
             melangerCartes()
 }
 
