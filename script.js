@@ -2,12 +2,12 @@ const animaux = ["Orque", "Dauphin","Baleine","Lamantin", "Physeteroidea", "Phoc
 const conteneurCartes = document.getElementById("cartes")
 const animauxDisponible = [...animaux]
 const cartes = [];
+const boutonRejouer = document.getElementById("rejouer")
+const message = document.getElementById("message")
 let premiereCarte = null;
 let deuxiemeCarte = null;
 let pairesTrouvees = 0;
 let coup = 0;
-const boutonRejouer = document.getElementById("rejouer")
-const message = document.getElementById("message")
 async function chargerAnimaux(){
     try{
         const choixAnimal = Math.floor(Math.random() * animauxDisponible.length)
@@ -18,6 +18,9 @@ async function chargerAnimaux(){
         const data  = await response.json();
         const pages = Object.values(data.query.pages);
         console.log("Animal choisi :", animal, "Page reçue :", pages[0]);
+        if(pages[0].thumbnail=== undefined){
+            return;
+        }
         const sourceImage = pages[0].thumbnail.source
         for (let i =0 ; i < 2; i++){        
             const carte = document.createElement("button");
@@ -72,10 +75,14 @@ async function chargerAnimaux(){
 }
 
 async function preparerPartie(){
-            for(let i = 0; i < 4; i++){
+            while(cartes.length < 8 && animauxDisponible.length > 0){
                 await chargerAnimaux()
             }
-            console.log("Nombre de cartes :", cartes.length);
+            if (cartes.length < 8){
+                message.textContent = "Pas assez d'images disponibles pour démmarrer la partie."
+                boutonRejouer.hidden= false;
+                return;
+            }
             melangerCartes()
 }
 
