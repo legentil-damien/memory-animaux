@@ -6,6 +6,7 @@ let premiereCarte = null;
 let deuxiemeCarte = null;
 let pairesTrouvees = 0;
 let coup = 0;
+const boutonRejouer = document.getElementById("rejouer")
 const message = document.getElementById("message")
 async function chargerAnimaux(){
     try{
@@ -46,6 +47,8 @@ async function chargerAnimaux(){
                         pairesTrouvees ++;
                         if (pairesTrouvees === cartes.length / 2){
                             message.textContent = `Bravo, toutes les paires sont trouvées  en ${coup} coup(s)! `
+                            boutonRejouer.removeAttribute("hidden")
+
                         }
                         premiereCarte.disabled = true ;
                         deuxiemeCarte.disabled = true ;
@@ -87,5 +90,18 @@ function melangerCartes(){
         conteneurCartes.appendChild(cartes[i])
     }
 }
+
+boutonRejouer.addEventListener("click", function(){
+    console.log("Nouvelle partie");
+    coup = 0;
+    pairesTrouvees = 0;
+    message.textContent = "";
+    boutonRejouer.hidden = true;
+    conteneurCartes.textContent = "";
+    cartes.length = 0;
+    animauxDisponible.length = 0;
+    animauxDisponible.push(...animaux);
+    preparerPartie();
+})
 
 preparerPartie()
