@@ -1,7 +1,9 @@
-const animaux = ["Orque", "Dauphin","Baleine","Lamantin", "Physeteroidea", "Phocidae" ]
+const animaux = ["Orque", "Dauphin","Baleine","Lamantin", "Physeteroidea", "Phocidae", "Fourmi" ]
 const conteneurCartes = document.getElementById("cartes")
 const animauxDisponible = [...animaux]
 const cartes = [];
+let premiereCarte = null;
+let deuxiemeCarte = null;
 async function chargerAnimaux(){
     try{
         const choixAnimal = Math.floor(Math.random() * animauxDisponible.length)
@@ -15,14 +17,41 @@ async function chargerAnimaux(){
         const sourceImage = pages[0].thumbnail.source
         for (let i =0 ; i < 2; i++){        
             const carte = document.createElement("button");
+            carte.dataset.animal = animal;
             carte.classList.add("carte")
             const image = document.createElement("img");
             image.src = sourceImage;
             image.alt = `Image qui reprente l'animal : ${pages[0].title}`
             carte.appendChild(image)
             cartes.push(carte)
+
             carte.addEventListener("click", function(){
-            carte.classList.add("retournee")
+                if(deuxiemeCarte !== null){
+                    return;
+                }
+                if (carte === premiereCarte){
+                    return
+                }
+                carte.classList.add("retournee");
+                if (premiereCarte === null){
+                    premiereCarte = carte
+                }else {
+                    deuxiemeCarte = carte
+                    if (premiereCarte.dataset.animal === deuxiemeCarte.dataset.animal){
+                        console.log("Paire trouvé")
+                        premiereCarte.disabled = true ;
+                        deuxiemeCarte.disabled = true ;
+                        premiereCarte = null;
+                        deuxiemeCarte = null;
+                    }else{
+                        setTimeout(function(){
+                                premiereCarte.classList.remove("retournee");
+                            deuxiemeCarte.classList.remove("retournee");
+                            premiereCarte = null;
+                            deuxiemeCarte = null;
+                        }, 1000)  
+                    }
+                }
             })
         }
 
